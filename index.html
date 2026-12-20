@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dębowy Wymiar — ręcznie robione meble drewniane na wymiar. Prześlij orientacyjne wymiary i zamów bezpłatną wstępną wycenę bez gotowego projektu od architekta.">
+  <title>Dębowy Wymiar — meble z litego drewna na wymiar</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./components.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       Pasek górny / Nawigacja
+  ============================================================ -->
+  <header class="site-header" id="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <span class="brand-name">Dębowy Wymiar</span>
+        <span class="demo-badge">Projekt edukacyjny i demonstracyjny</span>
+      </div>
+      <nav class="header-nav" aria-label="Nawigacja główna">
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Otwórz menu nawigacji">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu" role="list">
+          <li><a href="#oferta">Oferta</a></li>
+          <li><a href="#wycena">Jak wyceniamy</a></li>
+          <li><a href="#formularz">Formularz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         Sekcja 1: Hero
+    ============================================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1 id="hero-heading">
+            Meble z litego drewna na wymiar — prześlij orientacyjne wymiary i zamów wstępną wycenę
+          </h1>
+          <p class="hero-lead">
+            Urządzasz jadalnię, salon lub niestandardową wnękę po odbiorze mieszkania albo w trakcie remontu, a gotowe meble z sieciówek nie pasują wymiarami? Opisz rodzaj mebla i podaj przybliżone wymiary, aby otrzymać wstępną wycenę oraz propozycję wykończenia z litego drewna — bez potrzeby posiadania projektu od architekta.
+          </p>
+          <a
+            href="#formularz"
+            id="cta-hero"
+            class="btn btn-primary"
+            data-cta-location="hero"
+            aria-label="Zamów wstępną wycenę mebla — przejdź do formularza"
+          >
+            Zamów wstępną wycenę mebla
+          </a>
+        </div>
+        <div class="hero-image" id="hero-image" aria-hidden="true">
+          <div class="image-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="6" fill="#d4c5b0"/>
+              <path d="M8 48 L28 24 L40 36 L48 28 L56 48 Z" fill="#b8a890" opacity="0.6"/>
+              <circle cx="46" cy="18" r="6" fill="#c9b99a" opacity="0.7"/>
+            </svg>
+            <p class="image-placeholder__caption">Zdjęcie przykładowego mebla<br><small>[Brakujący dowód: dodać zdjęcie z atrybutami źródła]</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Sekcja 2: Oferta i wyróżniki (pomiar section_view)
+    ============================================================ -->
+    <section class="oferta" id="oferta" aria-labelledby="oferta-heading">
+      <div class="container">
+        <h2 id="oferta-heading">Meble dopasowane co do centymetra — ręcznie z litego drewna</h2>
+
+        <ul class="product-cards" id="product-cards" role="list">
+          <li class="product-card">
+            <div class="product-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="28" width="40" height="6" rx="2" fill="#7a4e2d"/>
+                <rect x="6" y="34" width="4" height="10" rx="1" fill="#5c3a1e"/>
+                <rect x="38" y="34" width="4" height="10" rx="1" fill="#5c3a1e"/>
+                <rect x="4" y="22" width="40" height="8" rx="1" fill="#9e6b42"/>
+              </svg>
+            </div>
+            <h3 class="product-card__title">Stoły do jadalni</h3>
+            <p class="product-card__desc">Proporcje i wymiary blatu dopasowane do układu pomieszczenia oraz codziennego użytkowania.</p>
+          </li>
+          <li class="product-card">
+            <div class="product-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="12" width="40" height="30" rx="2" fill="#9e6b42"/>
+                <rect x="8" y="16" width="14" height="10" rx="1" fill="#c9a87c" opacity="0.5"/>
+                <rect x="26" y="16" width="14" height="10" rx="1" fill="#c9a87c" opacity="0.5"/>
+                <rect x="4" y="40" width="40" height="4" rx="1" fill="#7a4e2d"/>
+                <rect x="6" y="44" width="4" height="4" fill="#5c3a1e"/>
+                <rect x="38" y="44" width="4" height="4" fill="#5c3a1e"/>
+              </svg>
+            </div>
+            <h3 class="product-card__title">Szafki RTV</h3>
+            <p class="product-card__desc">Szerokość i wysokość zaprojektowana pod ścianę, sprzęt oraz układ wnętrza.</p>
+          </li>
+          <li class="product-card">
+            <div class="product-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="4" width="6" height="44" rx="1" fill="#7a4e2d"/>
+                <rect x="36" y="4" width="6" height="44" rx="1" fill="#7a4e2d"/>
+                <rect x="6" y="10" width="36" height="3" rx="1" fill="#9e6b42"/>
+                <rect x="6" y="22" width="36" height="3" rx="1" fill="#9e6b42"/>
+                <rect x="6" y="34" width="36" height="3" rx="1" fill="#9e6b42"/>
+              </svg>
+            </div>
+            <h3 class="product-card__title">Regały</h3>
+            <p class="product-card__desc">Zabudowa wykorzystująca dostępną przestrzeń bez pustych luk przy ścianach.</p>
+          </li>
+          <li class="product-card">
+            <div class="product-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" width="44" height="40" rx="2" fill="#c9a87c" opacity="0.3"/>
+                <rect x="4" y="6" width="8" height="36" rx="1" fill="#7a4e2d"/>
+                <rect x="36" y="6" width="8" height="36" rx="1" fill="#7a4e2d"/>
+                <rect x="4" y="6" width="40" height="4" rx="1" fill="#9e6b42"/>
+                <rect x="4" y="38" width="40" height="4" rx="1" fill="#9e6b42"/>
+                <rect x="12" y="10" width="24" height="28" rx="1" fill="#b8945e" opacity="0.5"/>
+              </svg>
+            </div>
+            <h3 class="product-card__title">Zabudowy wnękowe</h3>
+            <p class="product-card__desc">Meble wpisane w trudne i niestandardowe wnęki co do centymetra.</p>
+          </li>
+        </ul>
+
+        <div class="benefits" id="benefits">
+          <h3 class="benefits__heading">Dlaczego lite drewno na wymiar zamiast sieciówki?</h3>
+          <ul class="benefits__list" role="list">
+            <li class="benefit-item">
+              <span class="benefit-item__icon" aria-hidden="true">📐</span>
+              <div>
+                <strong>Dopasowanie co do centymetra</strong>
+                <p>Zamawiasz mebel pod dokładny układ swojego pokoju lub wnęki zamiast iść na kompromis ze sztywnymi wymiarami z sieciówek.</p>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-item__icon" aria-hidden="true">🪵</span>
+              <div>
+                <strong>Lite drewno i wykończenie dobrane do wnętrza</strong>
+                <p>Meble powstają ręcznie z litego drewna (np. dąb, jesion) w małej pracowni stolarskiej, z doborem wybarwienia i wykończenia — zamiast masowej produkcji z płyt laminowanych.</p>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-item__icon" aria-hidden="true">💬</span>
+              <div>
+                <strong>Przejrzysta wstępna wycena przed pomiarem</strong>
+                <p>Najpierw poznajesz wstępną kalkulację i propozycję wykonania na podstawie orientacyjnych wymiarów, zanim zdecydujesz się na kolejny krok.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="oferta-cta">
+          <a
+            href="#formularz"
+            id="cta-oferta"
+            class="btn btn-primary"
+            data-cta-location="oferta"
+            aria-label="Zamów wstępną wycenę mebla — przejdź do formularza"
+          >
+            Zamów wstępną wycenę mebla
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Sekcja 3: Jak przebiega wycena i odpowiedzi na obiekcje
+    ============================================================ -->
+    <section class="wycena" id="wycena" aria-labelledby="wycena-heading">
+      <div class="container">
+        <h2 id="wycena-heading">Jak zamówić wycenę bez rysunku technicznego i zgadywania kosztów</h2>
+
+        <ol class="steps" id="steps" role="list">
+          <li class="step">
+            <div class="step__number" aria-hidden="true">1</div>
+            <div class="step__content">
+              <h3>Wystarczą podstawowe wymiary z miarki</h3>
+              <p>Nie potrzebujesz rysunku od architekta ani fachowego opisu. W formularzu wybierasz rodzaj mebla i podajesz przybliżoną długość, szerokość oraz wysokość.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__number" aria-hidden="true">2</div>
+            <div class="step__content">
+              <h3>Otrzymujesz wstępną wycenę i wariant drewna</h3>
+              <p>Na podstawie zgłoszenia przygotowywana jest wstępna wycena oraz propozycja gatunku drewna i wykończenia dopasowana do Twojego wnętrza.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__number" aria-hidden="true">3</div>
+            <div class="step__content">
+              <h3>Decydujesz spokojnie przed pomiarem</h3>
+              <p>Wiesz, z jakim kosztem wstępnym wiąże się zamówienie, zanim umówisz szczegółowy pomiar na miejscu.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="objection-answer" id="objection-answer" aria-label="Odpowiedź na główną obiekcję">
+          <p>
+            <strong>Obawiasz się, że mebel z litego drewna na zamówienie trudno opisać bez dokumentacji technicznej i że wycena od razu zobowiązuje do wysokich kosztów?</strong>
+            Wstępne zapytanie służy właśnie do tego, aby na bazie kilku orientacyjnych wymiarów poznać propozycję wykonania i wstępną wycenę jeszcze przed podjęciem decyzji o pomiarze.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Sekcja 4: Formularz wyceny demonstracyjnej
+    ============================================================ -->
+    <section class="formularz-section" id="formularz" aria-labelledby="formularz-heading">
+      <div class="container">
+        <h2 id="formularz-heading">Zamów wstępną wycenę mebla <span class="demo-label">(formularz demonstracyjny)</span></h2>
+        <p class="formularz-desc">
+          Podaj rodzaj mebla, orientacyjne wymiary oraz krótki opis przestrzeni, do której ma trafić.
+          Strona działa jako <strong>projekt edukacyjny i demonstracyjny</strong> — formularz sprawdza poprawność wpisanych danych wyłącznie w Twojej przeglądarce i <strong>nie wysyła żadnego zgłoszenia na serwer</strong>.
+          Do testów używaj wyłącznie danych fikcyjnych (np.&nbsp;<code>test@example.com</code>).
+        </p>
+
+        <form
+          id="lead-form"
+          class="lead-form"
+          novalidate
+          aria-describedby="form-global-error"
+          data-form-id="wycena_meble"
+        >
+          <div class="form-row form-row--two">
+            <div class="form-group">
+              <label for="furniture_type">Rodzaj mebla <span class="required" aria-hidden="true">*</span><span class="sr-only">(wymagane)</span></label>
+              <input
+                type="text"
+                id="furniture_type"
+                name="furniture_type"
+                autocomplete="off"
+                placeholder="np. stół do jadalni, szafka RTV, regał, zabudowa wnękowa"
+                aria-required="true"
+                aria-describedby="furniture_type-error"
+              >
+              <span class="field-error" id="furniture_type-error" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="dimensions">Orientacyjne wymiary (dł. × szer. × wys. w cm) <span class="required" aria-hidden="true">*</span><span class="sr-only">(wymagane)</span></label>
+              <input
+                type="text"
+                id="dimensions"
+                name="dimensions"
+                autocomplete="off"
+                placeholder="np. 200 × 95 × 76 cm"
+                aria-required="true"
+                aria-describedby="dimensions-error"
+              >
+              <span class="field-error" id="dimensions-error" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-row form-row--two">
+            <div class="form-group">
+              <label for="wood_finish">Preferowane drewno i wykończenie <span class="optional">(opcjonalnie)</span></label>
+              <input
+                type="text"
+                id="wood_finish"
+                name="wood_finish"
+                autocomplete="off"
+                placeholder="np. dąb, jesion, wykończenie matowe"
+              >
+            </div>
+            <div class="form-group">
+              <label for="email">Adres e-mail do testu demonstracyjnego <span class="required" aria-hidden="true">*</span><span class="sr-only">(wymagane)</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="off"
+                placeholder="np. test@example.com"
+                aria-required="true"
+                aria-describedby="email-error"
+              >
+              <span class="field-error" id="email-error" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="description">Krótki opis wnętrza lub potrzeb <span class="optional">(opcjonalnie)</span></label>
+              <textarea
+                id="description"
+                name="description"
+                rows="3"
+                autocomplete="off"
+                placeholder="np. wnęka przy oknie po odbiorze mieszkania, potrzebuję regału na całą ścianę"
+              ></textarea>
+            </div>
+          </div>
+
+          <div id="form-global-error" class="form-global-error" role="alert" aria-live="assertive" aria-atomic="true" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-submit" id="btn-submit">
+              Wyślij zapytanie demonstracyjne
+            </button>
+          </div>
+        </form>
+
+        <div id="form-success" class="form-success" hidden role="status" aria-live="polite" aria-atomic="true">
+          <div class="form-success__icon" aria-hidden="true">✓</div>
+          <h3>Demonstracja zakończona poprawnie</h3>
+          <p>Twoje testowe zapytanie o wycenę przeszło walidację. Jest to strona edukacyjna — żadne dane nie zostały wysłane na serwer ani zapisane w bazie.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       Sekcja 5: Stopka informacyjna i zgody
+  ============================================================ -->
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        <strong>Dębowy Wymiar</strong> — projekt edukacyjny i demonstracyjny stworzony na potrzeby zajęć z projektowania landing page i analityki internetowej.
+        Strona wykorzystuje narzędzia pomiarowe (Google Analytics 4, Meta Pixel, Microsoft Clarity przez Google Tag Manager)
+        uruchamiane wyłącznie po wyrażeniu odpowiedniej zgody.
+      </p>
+      <button
+        type="button"
+        id="btn-consent"
+        class="btn btn-outline btn-consent"
+        aria-label="Otwórz panel ustawień zgód na analitykę i marketing"
+      >
+        Zmień ustawienia zgód
+      </button>
+    </div>
+  </footer>
+
+  <!-- Consent banner (CMP placeholder) -->
+  <div id="consent-banner" class="consent-banner" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc">
+    <div class="consent-banner__inner">
+      <h2 id="consent-title" class="consent-banner__title">Ustawienia prywatności i zgód</h2>
+      <p id="consent-desc" class="consent-banner__desc">
+        Ta strona jest projektem edukacyjnym i demonstracyjnym. Możesz wyrazić zgodę na uruchomienie narzędzi pomiarowych (GA4, Meta Pixel, Microsoft Clarity przez GTM) lub odmówić ich uruchomienia. Bez zgody żadne narzędzia analityczne nie są ładowane.
+      </p>
+      <div class="consent-banner__options">
+        <label class="consent-option">
+          <input type="checkbox" id="consent-analytics" name="consent-analytics" value="analytics">
+          <span>Analityka (Google Analytics 4)</span>
+        </label>
+        <label class="consent-option">
+          <input type="checkbox" id="consent-marketing" name="consent-marketing" value="marketing">
+          <span>Marketing (Meta Pixel)</span>
+        </label>
+        <label class="consent-option">
+          <input type="checkbox" id="consent-ux" name="consent-ux" value="ux">
+          <span>Obserwacja UX (Microsoft Clarity)</span>
+        </label>
+      </div>
+      <div class="consent-banner__actions">
+        <button type="button" id="btn-consent-accept-all" class="btn btn-primary">Zaakceptuj wszystkie</button>
+        <button type="button" id="btn-consent-save" class="btn btn-outline">Zapisz wybór</button>
+        <button type="button" id="btn-consent-reject" class="btn btn-ghost">Odmów wszystkich</button>
+      </div>
+    </div>
+  </div>
+  <div id="consent-overlay" class="consent-overlay" aria-hidden="true"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
