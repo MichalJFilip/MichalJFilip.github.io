@@ -2,19 +2,24 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
+  <!-- Google Tag Manager (jedyna instalacja; GA4, Cookiebot, Meta i Clarity działają wyłącznie przez GTM) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T74GGVHT');</script>
+  <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Dębowy Wymiar — ręcznie robione meble drewniane na wymiar. Prześlij orientacyjne wymiary i zamów bezpłatną wstępną wycenę bez gotowego projektu od architekta.">
   <title>Dębowy Wymiar — meble z litego drewna na wymiar</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./components.css">
 </head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P6JWW7J4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T74GGVHT"
+  height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- ============================================================
        Pasek górny / Nawigacja
@@ -337,46 +342,14 @@
         Strona wykorzystuje narzędzia pomiarowe (Google Analytics 4, Meta Pixel, Microsoft Clarity przez Google Tag Manager)
         uruchamiane wyłącznie po wyrażeniu odpowiedniej zgody.
       </p>
-      <button
-        type="button"
-        id="btn-consent"
-        class="btn btn-outline btn-consent"
-        aria-label="Otwórz panel ustawień zgód na analitykę i marketing"
-      >
-        Zmień ustawienia zgód
-      </button>
+      <div class="footer-consent">
+        <button type="button" id="btn-consent" class="btn btn-outline btn-consent">
+          Ustawienia prywatności
+        </button>
+        <p id="consent-status" class="consent-status" role="status"></p>
+      </div>
     </div>
   </footer>
-
-  <!-- Consent banner (CMP placeholder) -->
-  <div id="consent-banner" class="consent-banner" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc">
-    <div class="consent-banner__inner">
-      <h2 id="consent-title" class="consent-banner__title">Ustawienia prywatności i zgód</h2>
-      <p id="consent-desc" class="consent-banner__desc">
-        Ta strona jest projektem edukacyjnym i demonstracyjnym. Możesz wyrazić zgodę na uruchomienie narzędzi pomiarowych (GA4, Meta Pixel, Microsoft Clarity przez GTM) lub odmówić ich uruchomienia. Bez zgody żadne narzędzia analityczne nie są ładowane.
-      </p>
-      <div class="consent-banner__options">
-        <label class="consent-option">
-          <input type="checkbox" id="consent-analytics" name="consent-analytics" value="analytics">
-          <span>Analityka (Google Analytics 4)</span>
-        </label>
-        <label class="consent-option">
-          <input type="checkbox" id="consent-marketing" name="consent-marketing" value="marketing">
-          <span>Marketing (Meta Pixel)</span>
-        </label>
-        <label class="consent-option">
-          <input type="checkbox" id="consent-ux" name="consent-ux" value="ux">
-          <span>Obserwacja UX (Microsoft Clarity)</span>
-        </label>
-      </div>
-      <div class="consent-banner__actions">
-        <button type="button" id="btn-consent-accept-all" class="btn btn-primary">Zaakceptuj wszystkie</button>
-        <button type="button" id="btn-consent-save" class="btn btn-outline">Zapisz wybór</button>
-        <button type="button" id="btn-consent-reject" class="btn btn-ghost">Odmów wszystkich</button>
-      </div>
-    </div>
-  </div>
-  <div id="consent-overlay" class="consent-overlay" aria-hidden="true"></div>
 
   <script src="./script.js"></script>
 </body>
