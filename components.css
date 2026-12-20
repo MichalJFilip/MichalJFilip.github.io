@@ -1,6 +1,6 @@
 /* =============================================================
    components.css — UI components: cards, benefits, steps,
-   form, success/error states, footer, consent banner
+   form, success/error states, footer
    Project: Dębowy Wymiar (projekt edukacyjny i demonstracyjny)
 ============================================================= */
 
@@ -406,93 +406,14 @@
   border-color: var(--clr-footer-text);
 }
 
-/* -------------------------------------------------------
-   6. Consent banner (CMP placeholder)
-------------------------------------------------------- */
-.consent-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0,0,0,0.5);
-  z-index: 199;
-  display: none;
-}
-
-.consent-overlay.is-visible {
-  display: block;
-}
-
-.consent-banner {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 200;
-  background-color: var(--clr-surface);
-  border-top: 2px solid var(--clr-border-dark);
-  box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
-  padding-block: var(--space-6);
-}
-
-.consent-banner.is-visible {
-  transform: translateY(0);
-}
-
-.consent-banner__inner {
-  max-width: 820px;
-  margin-inline: auto;
-  padding-inline: var(--container-pad);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.consent-banner__title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--clr-text);
-  margin: 0;
-}
-
-.consent-banner__desc {
-  font-size: 0.875rem;
-  color: var(--clr-text-muted);
-  max-width: 72ch;
-}
-
-.consent-banner__options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.consent-option {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-size: 0.875rem;
-  color: var(--clr-text);
-  cursor: pointer;
-}
-
-.consent-option input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: var(--clr-accent);
-  cursor: pointer;
-}
-
-.consent-banner__actions {
-  display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
+.consent-status:not(:empty) {
   margin-top: var(--space-2);
+  font-size: 0.875rem;
+  max-width: 40ch;
 }
 
 /* -------------------------------------------------------
-   7. Responsive — components
+   6. Responsive — components
 ------------------------------------------------------- */
 @media (max-width: 900px) {
   .product-cards {
@@ -518,15 +439,8 @@
     align-items: flex-start;
   }
 
+  .footer-consent,
   .btn-consent {
-    width: 100%;
-  }
-
-  .consent-banner__actions {
-    flex-direction: column;
-  }
-
-  .consent-banner__actions .btn {
     width: 100%;
   }
 }
