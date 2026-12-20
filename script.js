@@ -2,20 +2,21 @@
  * script.js — Dębowy Wymiar (projekt edukacyjny i demonstracyjny)
  *
  * Responsibilities:
- *  1. dataLayer initialisation (GTM-ready, consent-gated)
- *  2. CTA click tracking  → cta_click {cta_location}
- *  3. Section visibility  → section_view {section_id: 'oferta'}
+ *  1. dataLayer initialisation
+ *  2. Mobile nav toggle
+ *  3. CTA click tracking  → cta_click {cta_location}
  *  4. Form start          → form_start  {form_id: 'wycena_meble'}
- *  5. Form validation     → form_validation_error {form_id, error_field}
- *  6. Demo submission     → lead_success {form_id: 'wycena_meble'}
- *                           (max ONE per page-view; maps to generate_lead via GTM)
- *  7. Mobile nav toggle
- *  8. Consent banner (CMP placeholder) + localStorage persistence
+ *     Form validation     → form_validation_error {form_id, error_field}
+ *     Demo submission     → lead_success {form_id: 'wycena_meble'}
+ *                           (max ONE per page view; GTM maps it to generate_lead)
+ *  5. Cookiebot: privacy settings button + reload after consent withdrawal
+ *
+ * section_view is NOT pushed here: the GTM Element Visibility trigger measures it.
  *
  * Privacy rules:
- *  — Never push form field VALUES into dataLayer.
- *  — Only push technical field NAMES (error_field) on validation errors.
- *  — Only push analytics events when user has granted analytics consent.
+ *  — Never push form field VALUES into dataLayer, only technical field names.
+ *  — dataLayer pushes are local signals and are not consent-gated. Consent
+ *    requirements on the GTM tags decide whether anything is sent.
  */
 
 'use strict';
@@ -25,41 +26,12 @@
 ============================================================ */
 window.dataLayer = window.dataLayer || [];
 
-/**
- * Push an event to dataLayer.
- * All pushes are wrapped here so they can be extended with
- * consent checks or enrichment in one place.
- */
 function dlPush(payload) {
   window.dataLayer.push(payload);
 }
 
 /* ============================================================
-   2. Consent state management (localStorage-based placeholder)
-   Real CMP (e.g. Cookiebot, CookieYes) replaces this in Spotkanie 3.
-============================================================ */
-const CONSENT_KEY = 'dw_consent_v1';
-
-function loadConsent() {
-  try {
-    return JSON.parse(localStorage.getItem(CONSENT_KEY)) || {};
-  } catch {
-    return {};
-  }
-}
-
-function saveConsent(state) {
-  try {
-    localStorage.setItem(CONSENT_KEY, JSON.stringify(state));
-  } catch { /* storage unavailable */ }
-}
-
-function hasAnalyticsConsent() {
-  return loadConsent().analytics === true;
-}
-
-/* ============================================================
-   3. Mobile navigation toggle
+   2. Mobile navigation toggle
 ============================================================ */
 (function initNav() {
   const toggle = document.querySelector('.nav-toggle');
@@ -81,7 +53,7 @@ function hasAnalyticsConsent() {
 })();
 
 /* ============================================================
-   4. CTA click tracking
+   3. CTA click tracking
    Fires cta_click for any element with [data-cta-location].
    Each REAL click is tracked once (no debounce needed; the
    anchor navigates to #formularz, so the user leaves the CTA).
@@ -99,36 +71,7 @@ function hasAnalyticsConsent() {
 })();
 
 /* ============================================================
-   5. Section visibility tracking (Oferta section)
-   Fires section_view once when #oferta is at least 50% visible.
-============================================================ */
-(function initSectionView() {
-  const ofertaSection = document.getElementById('oferta');
-  if (!ofertaSection || !('IntersectionObserver' in window)) return;
-
-  let fired = false;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (!fired && entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          fired = true;
-          dlPush({
-            event:      'section_view',
-            section_id: 'oferta',
-          });
-          observer.disconnect();
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  observer.observe(ofertaSection);
-})();
-
-/* ============================================================
-   6. Form instrumentation
+   4. Form instrumentation
    — form_start  : fires ONCE on first field interaction
    — form_validation_error : fires on submit with invalid fields
                              (technical field name only, NO values)
@@ -154,7 +97,7 @@ function hasAnalyticsConsent() {
     email:          document.getElementById('email'),
   };
 
-  /* ---- 6a. form_start on first value change ---- */
+  /* ---- 4a. form_start on first value change ---- */
   form.querySelectorAll('input, textarea').forEach(el => {
     el.addEventListener('change', () => {
       if (!formStartFired) {
@@ -164,7 +107,7 @@ function hasAnalyticsConsent() {
     }, { once: false });
   });
 
-  /* ---- 6b. Validation helpers ---- */
+  /* ---- 4b. Validation helpers ---- */
   function getGroup(input) {
     return input.closest('.form-group');
   }
@@ -234,7 +177,7 @@ function hasAnalyticsConsent() {
     input.addEventListener('input', () => clearFieldError(input));
   });
 
-  /* ---- 6c. Submit handler ---- */
+  /* ---- 4c. Submit handler ---- */
   form.addEventListener('submit', (e) => {
     e.preventDefault(); // never submit to server
 
@@ -289,86 +232,40 @@ function hasAnalyticsConsent() {
 })();
 
 /* ============================================================
-   7. Consent banner (CMP placeholder)
-   Opens on first visit (no stored choice) and when
-   "Zmień ustawienia zgód" is clicked.
+   5. Cookiebot (loaded by GTM)
+   — "Ustawienia prywatności" reopens the consent dialog
+   — the page reloads only when a previously granted category is
+     withdrawn, so already loaded libraries stop running
 ============================================================ */
-(function initConsent() {
-  const banner      = document.getElementById('consent-banner');
-  const overlay     = document.getElementById('consent-overlay');
-  const btnOpen     = document.getElementById('btn-consent');
-  const btnAccAll   = document.getElementById('btn-consent-accept-all');
-  const btnSave     = document.getElementById('btn-consent-save');
-  const btnReject   = document.getElementById('btn-consent-reject');
-  const chkAnalytics = document.getElementById('consent-analytics');
-  const chkMarketing = document.getElementById('consent-marketing');
-  const chkUx       = document.getElementById('consent-ux');
+(function initCookiebot() {
+  const CATEGORIES = ['preferences', 'statistics', 'marketing'];
+  const button = document.getElementById('btn-consent');
+  const status = document.getElementById('consent-status');
 
-  if (!banner) return;
-
-  function openBanner() {
-    // Pre-tick checkboxes from stored state
-    const stored = loadConsent();
-    if (chkAnalytics) chkAnalytics.checked = stored.analytics === true;
-    if (chkMarketing) chkMarketing.checked = stored.marketing === true;
-    if (chkUx)        chkUx.checked        = stored.ux        === true;
-
-    banner.classList.add('is-visible');
-    overlay.classList.add('is-visible');
-    // Trap focus — move to first focusable inside banner
-    const firstFocusable = banner.querySelector('button, input, [tabindex]:not([tabindex="-1"])');
-    if (firstFocusable) firstFocusable.focus();
+  function readConsent() {
+    const consent = window.Cookiebot.consent;
+    return Object.fromEntries(CATEGORIES.map(name => [name, consent[name] === true]));
   }
 
-  function closeBanner() {
-    banner.classList.remove('is-visible');
-    overlay.classList.remove('is-visible');
-    if (btnOpen) btnOpen.focus();
-  }
+  // Last known decision in this page view; null until a decision exists.
+  // Covers the case where Cookiebot was ready before this script ran.
+  let previous = window.Cookiebot?.hasResponse ? readConsent() : null;
 
-  function applyConsent(state) {
-    saveConsent(state);
-    // In a real CMP this would (re)load/unload GTM tags via consent mode.
-    // Here we simply store the choice for Spotkanie 3 integration.
-    closeBanner();
-  }
-
-  if (btnOpen)   btnOpen.addEventListener('click', openBanner);
-  if (overlay)   overlay.addEventListener('click', closeBanner);
-
-  if (btnAccAll) {
-    btnAccAll.addEventListener('click', () => {
-      applyConsent({ analytics: true, marketing: true, ux: true });
-    });
-  }
-
-  if (btnSave) {
-    btnSave.addEventListener('click', () => {
-      applyConsent({
-        analytics: chkAnalytics ? chkAnalytics.checked : false,
-        marketing: chkMarketing ? chkMarketing.checked : false,
-        ux:        chkUx        ? chkUx.checked        : false,
-      });
-    });
-  }
-
-  if (btnReject) {
-    btnReject.addEventListener('click', () => {
-      applyConsent({ analytics: false, marketing: false, ux: false });
-    });
-  }
-
-  // Keyboard: close banner on Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && banner.classList.contains('is-visible')) {
-      closeBanner();
-    }
+  window.addEventListener('CookiebotOnConsentReady', () => {
+    const current = readConsent();
+    const withdrawn = previous !== null &&
+      CATEGORIES.some(name => previous[name] && !current[name]);
+    previous = current;
+    // No loop: after the reload the first event only sets the baseline.
+    if (withdrawn) window.location.reload();
   });
 
-  // Show banner automatically on first visit (no stored consent)
-  const stored = loadConsent();
-  if (Object.keys(stored).length === 0) {
-    // Small delay so the page renders first
-    setTimeout(openBanner, 600);
-  }
+  button?.addEventListener('click', () => {
+    if (typeof window.Cookiebot?.renew === 'function') {
+      status.textContent = '';
+      window.Cookiebot.renew();
+    } else {
+      status.textContent = 'Panel zgód nie został załadowany. Narzędzia pomiarowe wymagające zgody pozostają wyłączone.';
+    }
+  });
 })();
